@@ -38,7 +38,9 @@ See the [CLI guide](packages/cli/README.md) for installation and options, or run
 
 ## Development
 
-Use Node.js 22.12 or later and pnpm 10.14.0. From the repository root, install dependencies and start the web app:
+Use Node.js 24 (see [`.nvmrc`](.nvmrc)) and pnpm 10.34.10 for development. The pre-commit hook uses `lint-staged`, which requires Node.js 22.22.1 or later.
+
+From the repository root, install dependencies and start the web app:
 
 ```sh
 pnpm install

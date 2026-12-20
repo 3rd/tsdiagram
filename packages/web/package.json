@@ -25,6 +25,6 @@
     "react-dom": "^19.2.7",
     "react-resizable-panels": "^4.12.1",
     "statelift": "^1.4.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   }
 }

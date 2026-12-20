@@ -1,2 +1,8 @@
 packages:
   - packages/*
+
+overrides:
+  monaco-editor@0.55.1>dompurify: ^3.5.2
+
+patchedDependencies:
+  monaco-editor@0.55.1: patches/monaco-editor@0.55.1.patch

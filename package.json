@@ -23,32 +23,27 @@
   },
   "devDependencies": {
     "@jspm/core": "^2.1.0",
-    "@tailwindcss/postcss": "4.3.2",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/lodash": "^4.17.24",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
-    "@vitest/coverage-v8": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.12",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.8",
-    "postcss": "^8.5.16",
+    "postcss": "^8.5.35",
     "prettier": "^3.9.4",
     "rollup-plugin-visualizer": "^7.0.1",
-    "tailwindcss": "^4.3.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.1.3",
-    "vitest": "^4.1.9",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12",
     "web-worker": "1.5.0",
     "process": "^0.11.10",
-    "source-map-js": "^1.2.1"
+    "source-map-js": "^1.3.0"
   },
-  "pnpm": {
-    "overrides": {
-      "rollup": ">=4.59.0"
-    }
-  },
-  "packageManager": "pnpm@10.14.0",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=22.12.0"
   }

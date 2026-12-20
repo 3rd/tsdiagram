@@ -1284,24 +1284,37 @@ const routeGeometry = (
   );
 };
 
+const orderGeometries = (
+  geometries: readonly EdgeGeometry[],
+  obstaclesByEdgeId: RoutingContext["obstaclesByEdgeId"]
+) => {
+  if (geometries.length < 2) return geometries;
+
+  // lane edges hold fixed trunk positions by design, so they go first and everything else
+  // routes around the fan
+  return geometries
+    .map((geometry) => ({
+      geometry,
+      obstructions: countObstructions(geometry, obstaclesByEdgeId.get(geometry.edge.id) ?? []),
+      length: getSegmentLength(geometry.sourceGateway, geometry.targetGateway),
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.geometry.hasSourceLane) - Number(a.geometry.hasSourceLane) ||
+        b.obstructions - a.obstructions ||
+        b.length - a.length ||
+        a.geometry.edge.id.localeCompare(b.geometry.edge.id)
+    )
+    .map(({ geometry }) => geometry);
+};
+
 const routeAll = (
   geometries: readonly EdgeGeometry[],
   context: RoutingContext,
   routes: Map<string, RoutedEdge>,
   occupied: Segment[]
 ) => {
-  // lane edges hold fixed trunk positions by design, so they go first and everything else
-  // routes around the fan
-  const ordered = [...geometries].sort(
-    (a, b) =>
-      Number(b.hasSourceLane) - Number(a.hasSourceLane) ||
-      countObstructions(b, context.obstaclesByEdgeId.get(b.edge.id) ?? []) -
-        countObstructions(a, context.obstaclesByEdgeId.get(a.edge.id) ?? []) ||
-      getSegmentLength(b.sourceGateway, b.targetGateway) -
-        getSegmentLength(a.sourceGateway, a.targetGateway) ||
-      a.edge.id.localeCompare(b.edge.id)
-  );
-  for (const geometry of ordered) {
+  for (const geometry of orderGeometries(geometries, context.obstaclesByEdgeId)) {
     const selfRect =
       geometry.edge.source === geometry.edge.target && context.nodesById.get(geometry.edge.source)?.rect;
     let route: RoutedEdge;
